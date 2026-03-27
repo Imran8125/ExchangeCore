@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExchangeCore - High Frequency Engine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">ExchangeCore</div>
+            <nav>
+                <ul>
+                    <li class="active">Dashboard</li>
+                    <li>Order Book</li>
+                    <li>Trades</li>
+                </ul>
+            </nav>
+            <div class="system-status">
+                <span class="status-dot"></span> System Online
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Section: Telemetry -->
+            <section class="telemetry-bar">
+                <div class="telemetry-card">
+                    <span class="label">Matching Latency</span>
+                    <span class="value" id="t-latency">12 &micro;s</span>
+                </div>
+                <div class="telemetry-card">
+                    <span class="label">Throughput</span>
+                    <span class="value" id="t-throughput">0 ord/sec</span>
+                </div>
+                <div class="telemetry-card">
+                    <span class="label">Active Connections</span>
+                    <span class="value" id="t-connections">1</span>
+                </div>
+                <div class="telemetry-card">
+                    <span class="label">Market Status</span>
+                    <span class="value success">OPEN</span>
+                </div>
+            </section>
+
+            <div class="grid-layout">
+                <!-- Middle Section: Order Book -->
+                <section class="order-book-panel">
+                    <h3>Order Book (BTC_USD)</h3>
+                    <div class="book-header">
+                        <span>Price</span>
+                        <span>Quantity</span>
+                        <span>Total Size</span>
+                    </div>
+                    <!-- Asks (Red) -->
+                    <div class="asks-container" id="asks"></div>
+                    
+                    <div class="spread-indicator">
+                        <span id="spread-value">Spread: 0.00</span>
+                    </div>
+                    
+                    <!-- Bids (Green) -->
+                    <div class="bids-container" id="bids"></div>
+                </section>
+
+                <section class="chart-panel">
+                    <h3>Live Depth</h3>
+                    <div class="chart-area" id="depth-chart">
+                        <!-- Simulated depth chart bars will go here via JS -->
+                    </div>
+                </section>
+
+                <!-- Right Section: Trades -->
+                <section class="trades-panel">
+                    <h3>Recent Executions</h3>
+                    <div class="trades-header">
+                        <span>Time</span>
+                        <span>Price</span>
+                        <span>Qty</span>
+                    </div>
+                    <div class="trades-list" id="trades-list">
+                        <!-- Trades populate here -->
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
